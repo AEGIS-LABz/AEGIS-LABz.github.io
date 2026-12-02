@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aegis-labz.github.io/sitemap.xml

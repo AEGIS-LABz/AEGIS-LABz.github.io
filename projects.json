@@ -1,0 +1,462 @@
+[
+  {
+    "slug": "semester-desk",
+    "repo": "semester-desk-offline",
+    "name": "Semester Desk",
+    "kind": "Offline workspace",
+    "category": "apps",
+    "color": "semester",
+    "image": "semester-today",
+    "headline": "Your semester. On your terms.",
+    "summary": "An offline student workspace that brings classes, notes, revision and planning together—and keeps the data on your device.",
+    "short": "A complete student workspace, built to work without a connection.",
+    "live": "https://aegis-labz.github.io/semester-desk-offline/",
+    "liveLabel": "Open the app",
+    "language": "TypeScript",
+    "pushed": "2026-12-02T18:51:46Z",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Dexie / IndexedDB",
+      "Capacitor",
+      "Tesseract.js",
+      "Vite"
+    ],
+    "problem": "A semester spreads across timetables, PDFs, notes, deadlines and half-finished plans. The useful part is connecting those pieces without making everyday study depend on a server.",
+    "approach": "Semester Desk keeps its academic core on the device. Reviewed imports become sources, notes become revision material, and a capacity-aware planner turns outstanding work into a schedule that can actually fit.",
+    "features": [
+      [
+        "Academic command centre",
+        "Courses, alternating timetables, attendance, deadlines, weighted grades and GPA in one workspace."
+      ],
+      [
+        "Sources into study material",
+        "Import PDFs and images, run local English OCR, review the text and keep the original files."
+      ],
+      [
+        "Revision with memory",
+        "Editable flashcards, spaced repetition, saved quizzes and mistake history."
+      ],
+      [
+        "A plan that respects time",
+        "Study windows, class-aware capacity, deadline constraints and a recoverable Focus timer."
+      ],
+      [
+        "Ownership and recovery",
+        "Complete JSON backups with attachment bytes, conflict previews, Search, Trash and atomic writes."
+      ],
+      [
+        "Web and Android",
+        "An installable PWA and signed Android sideload app with an offline usage guide."
+      ]
+    ],
+    "stages": [
+      [
+        "Capture",
+        "Syllabus, timetable, PDF or photo"
+      ],
+      [
+        "Review",
+        "Local OCR and source checks"
+      ],
+      [
+        "Keep",
+        "Dexie records and original files"
+      ],
+      [
+        "Act",
+        "Plan, revise and back up"
+      ]
+    ],
+    "decisions": [
+      [
+        "Keep the core local",
+        "IndexedDB holds the records and file bytes. Core study workflows remain usable without an account or remote database."
+      ],
+      [
+        "Make writes recoverable",
+        "Atomic operations, draft/history records and previewed imports help protect work when a save, replacement or restore fails."
+      ],
+      [
+        "Let the user review AI",
+        "Connected AI is optional. Source excerpts, separate drafts and quality reviews keep generated material open to inspection."
+      ]
+    ],
+    "trySteps": [
+      "Open the app and explore a disposable demo profile.",
+      "Review a course, its timetable and the planner’s capacity before saving a plan.",
+      "Inspect notes, revision tools and the complete backup/import workflow."
+    ],
+    "evidence": "The verified release workflow runs 40 test groups before publishing the website and signed Android build. Releases include source, checksums and package/signature evidence.",
+    "evidenceUrl": "https://github.com/AEGIS-LABz/semester-desk-offline/actions/workflows/release.yml",
+    "secondaryImage": "semester-notes",
+    "secondaryCaption": "The notes workspace, captured with demo material. The project also includes local OCR and reviewed AI drafts.",
+    "caption": "A real interface capture using a disposable demo semester—not personal student records.",
+    "scope": "The core is local. Connected AI needs a separately configured provider or connector and internet access. The Android build is a sideload release, not a Play Store listing; physical-device reminders and OCR still need device testing.",
+    "credit": "Created by Sarvesh Sehra.",
+    "license": "Custom personal-use source-available terms.",
+    "docs": "https://github.com/AEGIS-LABz/semester-desk-offline/blob/main/docs/USER_GUIDE.md",
+    "sourcePaths": [
+      "src/db/",
+      "src/lib/",
+      "src/routes/",
+      "android/",
+      "scripts/"
+    ],
+    "extra": [
+      [
+        "Download Android",
+        "https://github.com/AEGIS-LABz/semester-desk-offline/releases/latest"
+      ],
+      [
+        "Read the usage guide",
+        "https://github.com/AEGIS-LABz/semester-desk-offline/blob/main/docs/USER_GUIDE.md"
+      ]
+    ]
+  },
+  {
+    "slug": "terraplan",
+    "repo": "terraplan-fieldshift",
+    "name": "TerraPlan",
+    "kind": "Climate decision tool",
+    "category": "apps data",
+    "color": "terra",
+    "image": "terra-welcome",
+    "headline": "A clearer view of the next season.",
+    "summary": "A crop-rotation research prototype that connects NASA climate history with transparent comparisons, priorities and historical sensitivity.",
+    "short": "NASA climate history, crop choices and the reasoning between them.",
+    "live": "https://aegis-labz.github.io/terraplan-fieldshift/",
+    "liveLabel": "Explore the planner",
+    "language": "JavaScript",
+    "pushed": "2026-12-02T18:16:35Z",
+    "stack": [
+      "JavaScript modules",
+      "NASA POWER",
+      "WebGL",
+      "Local storage",
+      "Node.js tests",
+      "GitHub Pages"
+    ],
+    "problem": "A crop choice depends on weather, water, soil, equipment and priorities. A single score is not enough: the person making the decision needs to inspect what the comparison assumes and what it cannot establish.",
+    "approach": "TerraPlan compares the current rotation with two alternatives. A pure calculation engine keeps the rules explicit, while timelines, water gaps, source notes and fixed-plan What-if views make the result inspectable.",
+    "features": [
+      [
+        "A concrete field scenario",
+        "Enter the current crops and field conditions, or explore the bundled hypothetical Jaipur farm."
+      ],
+      [
+        "Historical climate evidence",
+        "NASA POWER daily and monthly history, with live, cached and bundled data distinguished."
+      ],
+      [
+        "Current plus alternatives",
+        "Compare three plans with timelines, feasibility reasons, exclusions and information gaps."
+      ],
+      [
+        "Adjustable priorities",
+        "Six priorities change rankings while staying separate from the saved field."
+      ],
+      [
+        "Sensitivity without switching plans",
+        "Explore rain, temperature and irrigation changes across four historical crop years."
+      ],
+      [
+        "A visual project guide",
+        "An illustrated 3D field, searchable crop catalogue, architecture explorer and a seven-slide presentation."
+      ]
+    ],
+    "stages": [
+      [
+        "Describe",
+        "Field, crops and priorities"
+      ],
+      [
+        "Connect",
+        "NASA climate history"
+      ],
+      [
+        "Compare",
+        "Pure rules and exclusions"
+      ],
+      [
+        "Inspect",
+        "Timelines and sensitivity"
+      ]
+    ],
+    "decisions": [
+      [
+        "Keep the engine pure",
+        "The scoring engine has no DOM, network or browser-storage dependency. Inputs, rules and results can be tested directly."
+      ],
+      [
+        "Preserve missing evidence",
+        "Unknown weather stays unknown. Source resolutions, retrieval context and crop assumptions remain visible."
+      ],
+      [
+        "Show reasons beside scores",
+        "Relative rankings are accompanied by water gaps, feasibility reasons and checks to make locally."
+      ]
+    ],
+    "trySteps": [
+      "Run the Jaipur demo to load the bundled field and climate history.",
+      "Compare Current, A and B, then inspect a timeline month and the evidence view.",
+      "Change priorities or a What-if setting and review the fixed-plan sensitivity."
+    ],
+    "evidence": "The current public release documents 110 tests, 15 crop profiles and a buildless static architecture. Crop parameters remain unverified research inputs.",
+    "evidenceUrl": "https://github.com/AEGIS-LABz/terraplan-fieldshift/blob/codex/terraplan-v3-studio/README.md",
+    "secondaryImage": "terra-compare",
+    "secondaryCaption": "The comparison workspace makes relative scores, crop calendars and modelled water gaps visible.",
+    "caption": "An earlier Studio interface capture. The current public catalogue contains 15 crop profiles.",
+    "scope": "This is a research prototype, not agronomic advice. Crop assumptions are unverified; there are no field trials, yield/profit predictions or NASA endorsement. The field illustration is representative.",
+    "credit": "AEGIS LABS team: Sarvesh Sehra (owner), Ayush Tyagi, Aditya Rathi and Arshi. Built with OpenAI Codex assistance.",
+    "license": "MIT for original code; photos, fonts and data retain their own terms.",
+    "docs": "https://aegis-labz.github.io/terraplan-fieldshift/project.html",
+    "sourcePaths": [
+      "engine.mjs",
+      "data.mjs",
+      "views.mjs",
+      "data/crops.json",
+      "tests/"
+    ],
+    "extra": [
+      [
+        "Open the project guide",
+        "https://aegis-labz.github.io/terraplan-fieldshift/project.html"
+      ],
+      [
+        "View the presentation",
+        "https://aegis-labz.github.io/terraplan-fieldshift/pitch.html"
+      ]
+    ]
+  },
+  {
+    "slug": "beastscraper",
+    "repo": "BeastScraper",
+    "name": "BeastScraper",
+    "kind": "Research infrastructure",
+    "category": "data apis",
+    "color": "beast",
+    "image": "beast-studio",
+    "headline": "The web. Structured.",
+    "summary": "A self-hosted extraction and research toolkit for webpages, product listings, papers and YouTube, with FastAPI, a browser Studio and native MCP tools.",
+    "short": "Web extraction, research and local knowledge through one toolkit.",
+    "live": "https://aegis-labz.github.io/BeastScraper/",
+    "liveLabel": "Open the showcase",
+    "language": "Python",
+    "pushed": "2026-12-02T18:16:20Z",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "Playwright",
+      "SQLite / FTS5",
+      "MCP",
+      "Docker"
+    ],
+    "problem": "Research rarely arrives in one format. Webpages, product metadata, papers and video transcripts all need different retrieval paths, but downstream tools need consistent outputs and traceable sources.",
+    "approach": "BeastScraper brings those paths into a single self-hosted Python application. HTTP-first extraction can fall back to Chromium, domain tools preserve useful metadata, and local SQLite stores response caches, knowledge and price snapshots.",
+    "features": [
+      [
+        "HTTP and browser extraction",
+        "Markdown, text, HTML and structured output, with bounded browser contexts and optional interactive actions."
+      ],
+      [
+        "Discovery and crawling",
+        "Sitemaps, robots discovery, breadth-first crawling, filters and depth/page bounds."
+      ],
+      [
+        "Product research",
+        "Structured product extraction, cross-store research, price snapshots, history and target flags."
+      ],
+      [
+        "Papers and video",
+        "Five paper-discovery providers, citations, PDF-to-Markdown and available YouTube metadata/transcripts."
+      ],
+      [
+        "Searchable local knowledge",
+        "SQLite FTS5 keyword retrieval and source-linked, extractive research briefs."
+      ],
+      [
+        "API, Studio and MCP",
+        "A FastAPI surface, a built-in browser Studio and a separate local stdio MCP server."
+      ]
+    ],
+    "stages": [
+      [
+        "Retrieve",
+        "HTTP first, browser as needed"
+      ],
+      [
+        "Extract",
+        "Web, product, paper and video engines"
+      ],
+      [
+        "Index",
+        "SQLite caches and FTS5"
+      ],
+      [
+        "Use",
+        "REST, Studio or local MCP"
+      ]
+    ],
+    "decisions": [
+      [
+        "Use the lightest retrieval path",
+        "HTTP extraction comes first; browser work is conditional and bounded rather than the default cost for every page."
+      ],
+      [
+        "Keep research source-linked",
+        "The research synthesizer assembles excerpts and metadata. It does not claim to generate new facts with an LLM."
+      ],
+      [
+        "Make deployment explicit",
+        "Docker and a Render Blueprint cover hosting, while documentation distinguishes ephemeral storage from persistent local data."
+      ]
+    ],
+    "trySteps": [
+      "Open the showcase and inspect the API playground and deployment guide.",
+      "Run your own instance, test health, then try a small extraction request.",
+      "Explore a product, paper or local MCP workflow using its documented interfaces."
+    ],
+    "evidence": "The project includes parser, cache, FTS5, URL-validation and mocked REST/auth tests across Python 3.11–3.13. The Studio image shows local empty-database telemetry, not a production benchmark.",
+    "evidenceUrl": "https://github.com/AEGIS-LABz/BeastScraper/actions/workflows/ci.yml",
+    "secondaryImage": "beast-architecture",
+    "secondaryCaption": "The project’s architecture diagram connects its interfaces, extraction engines and local persistence.",
+    "caption": "The actual built-in Studio. Empty counters are a clean local database, not usage statistics.",
+    "scope": "The GitHub Pages showcase is static; the Python API needs a separate instance. Upstream sites can throttle or block retrieval, and the MCP server runs locally over stdio. No throughput or commercial-provider parity claim is made.",
+    "credit": "Created by Sarvesh Sehra.",
+    "license": "Custom source-available personal-use terms.",
+    "docs": "https://github.com/AEGIS-LABz/BeastScraper/blob/main/docs/API_REFERENCE.md",
+    "sourcePaths": [
+      "beast_scraper/engines/",
+      "beast_scraper/core/",
+      "beast_scraper/main.py",
+      "docs-site/",
+      "tests/"
+    ],
+    "extra": [
+      [
+        "Read the API reference",
+        "https://github.com/AEGIS-LABz/BeastScraper/blob/main/docs/API_REFERENCE.md"
+      ],
+      [
+        "Deployment guide",
+        "https://github.com/AEGIS-LABz/BeastScraper/blob/main/docs/DEPLOYMENT.md"
+      ]
+    ]
+  },
+  {
+    "slug": "sourcepilot",
+    "repo": "sourcepilot",
+    "name": "SourcePilot",
+    "kind": "AI-assisted procurement",
+    "category": "data",
+    "color": "source",
+    "image": "source-workspace",
+    "headline": "From a parts list to a purchasing plan.",
+    "summary": "A procurement MVP that combines live supplier evidence, exact pack quantities, deterministic money calculations and buyer-reviewed purchasing strategies.",
+    "short": "Supplier evidence and exact quantities, ready for a human buying decision.",
+    "live": "https://sourcepilot-olive.vercel.app/sample",
+    "liveLabel": "Try the public sample",
+    "language": "Python",
+    "pushed": "2026-12-02T18:16:30Z",
+    "stack": [
+      "Next.js / React",
+      "Python / FastAPI",
+      "Scrapingdog",
+      "Gemini",
+      "OR-Tools CP-SAT",
+      "Supabase"
+    ],
+    "problem": "A buying decision starts after the search. Pack sizes, mandatory specifications, minimum quantities, shipping uncertainty and inconsistent quotations can turn a promising result into the wrong order.",
+    "approach": "SourcePilot turns a request into structured requirements, source-linked offers and purchasing plans. The buyer reviews uncertain evidence and choices; deterministic code handles units, money and integer pack selection.",
+    "features": [
+      [
+        "Reviewed requirements",
+        "Start from text, a bill of materials or a quotation, then confirm quantities and hard specifications."
+      ],
+      [
+        "Source-linked supplier research",
+        "Scrapingdog discovery and retrieval with caching, bounded concurrency and research telemetry."
+      ],
+      [
+        "Real quantity bases",
+        "Normalize explicit pack contents to the requested unit before comparing plans."
+      ],
+      [
+        "Constraint-aware purchasing",
+        "CP-SAT models integer packs, minimum-order constraints and supplier combinations."
+      ],
+      [
+        "Money with visible uncertainty",
+        "Decimal/integer-paise totals, quotation checks, and shipping or stock warnings where evidence is incomplete."
+      ],
+      [
+        "Buyer-controlled workflows",
+        "Persisted plans, offer decisions, recovery scenarios and exports, plus a public offline sample."
+      ]
+    ],
+    "stages": [
+      [
+        "Review",
+        "Request, BOM or quotation"
+      ],
+      [
+        "Research",
+        "Scrapingdog and source evidence"
+      ],
+      [
+        "Calculate",
+        "Normalization and CP-SAT"
+      ],
+      [
+        "Decide",
+        "Buyer review and export"
+      ]
+    ],
+    "decisions": [
+      [
+        "Separate AI from arithmetic",
+        "Gemini structures input and drafts text. Python computes financial totals, while CP-SAT selects purchasing combinations."
+      ],
+      [
+        "Keep uncertainty in the plan",
+        "Unknown shipping, taxes or stock remain explicit instead of being quietly substituted with zero or fabricated values."
+      ],
+      [
+        "Bound research costs",
+        "Caching, deduplication, concurrency limits and credit estimates make provider work observable. The public sample spends no live credits."
+      ]
+    ],
+    "trySteps": [
+      "Open the public sample to explore labelled offline data without signing in.",
+      "Inspect an offer’s evidence, quantities and warnings before comparing plans.",
+      "Review supplier decisions and the difference between a complete and partial purchasing plan."
+    ],
+    "evidence": "The repository documents 170 API tests, frontend checks and hosted smoke checks. The public sample uses labelled offline data; captured supplier observations are historical, not current quotations.",
+    "evidenceUrl": "https://github.com/AEGIS-LABz/sourcepilot/blob/main/docs/validation.md",
+    "secondaryImage": "source-research",
+    "secondaryCaption": "Recorded research activity from the prototype. Counts and credit estimates describe that captured run.",
+    "caption": "A recorded prototype purchasing workspace from 30 November 2026. These are historical observations, not live prices.",
+    "scope": "A hackathon MVP. Solver optimality is limited to captured offers and modelled constraints. Live research requires sign-in and configured providers; customer pilots, hosted load testing and broader production validation remain future work.",
+    "credit": "Maintained by Sarvesh Sehra for the SourcePilot hackathon project and team.",
+    "license": "Custom Evaluation & Non-Commercial License 1.0.",
+    "docs": "https://github.com/AEGIS-LABz/sourcepilot/blob/main/docs/architecture.md",
+    "sourcePaths": [
+      "apps/api/app/research/",
+      "apps/api/app/normalisation/",
+      "apps/api/app/optimiser/",
+      "apps/web/",
+      "supabase/"
+    ],
+    "extra": [
+      [
+        "Open the live app",
+        "https://sourcepilot-olive.vercel.app"
+      ],
+      [
+        "Read the integration guide",
+        "https://github.com/AEGIS-LABz/sourcepilot/blob/main/docs/scrapingdog.md"
+      ]
+    ]
+  }
+]
