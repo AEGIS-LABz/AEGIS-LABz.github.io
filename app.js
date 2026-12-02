@@ -27,7 +27,8 @@ all('dialog').forEach(function (dialog) {
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeDialog(dialog);
   });
   dialog.addEventListener('close', function () {
-    if (lastFocus && lastFocus.isConnected) lastFocus.focus();
+    const active = document.activeElement;
+    if ((active === document.body || dialog.contains(active)) && lastFocus && lastFocus.isConnected) lastFocus.focus();
   });
 });
 
