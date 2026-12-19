@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diplomash online check</title><meta name="robots" content="noindex">
+<style>body{font:16px system-ui,sans-serif;background:#0b0d1a;color:#eee;padding:24px}b{color:#ffd23f}</style></head>
+<body><h1>Diplomash online check</h1><p id="out">Connecting two test players…</p>
+<script src="sbroom.js"></script>
+<script>
+(async()=>{const out=document.getElementById('out');const say=t=>out.textContent=t;
+ try{const code='chk-'+Math.random().toString(36).slice(2,8),A=await window.lobSbRoom(),B=await window.lobSbRoom();
+  const ra=await A.join('lob-'+code),rb=await B.join('lob-'+code);let seen=0,t0=Date.now();
+  rb.onPeers(ev=>{const o=(ev.peers||[]).find(p=>!p.isMe&&p.presence&&p.presence.app==='chk');if(o&&o.presence.n===3&&!seen){seen=1;say('PASS: player B saw player A in '+(Date.now()-t0)+' ms');ra.leave();rb.leave()}});
+  ra.presence({app:'chk',n:1});setTimeout(()=>ra.presence({app:'chk',n:2}),300);setTimeout(()=>ra.presence({app:'chk',n:3}),700);
+  setTimeout(()=>{if(!seen)say('FAIL: no message from player A after 15 s')},15000)}catch(e){say('FAIL: '+(e&&e.message||e))}})();
+</script></body></html>
