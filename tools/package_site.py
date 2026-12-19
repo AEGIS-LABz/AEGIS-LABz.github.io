@@ -9,6 +9,6 @@ if target.exists():
 target.mkdir()
 for name in ('index.html','404.html','project-sheet.html','style.css','app.js','project-index.js','projects.json','robots.txt','sitemap.xml','.nojekyll'):
     shutil.copy2(ROOT/name,target/name)
-for name in ('assets','projects','colophon'):
+for name in ('assets','projects','colophon','diplomash'):
     shutil.copytree(ROOT/name,target/name)
 print('Packaged explicit portfolio pages and assets; tooling, profile files and Git data excluded.')
