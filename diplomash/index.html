@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>(function(){var B="20261219b";try{if(/[?&]v=/.test(location.search)&&location.search.indexOf(B)<0){}fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==B&&sessionStorage.getItem("dm-v")!==t){sessionStorage.setItem("dm-v",t);location.replace(location.pathname+"?v="+t)}}).catch(function(){})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Diplomash: World Leader Showdown</title><meta name="description" content="A cartoon parody party game: lob silly weapons across tiny planets and play 8 arcade mini-games with big-head world leaders.">
@@ -1120,7 +1121,7 @@ let AR=ARENAS.earth,painted=null;
 
 /* ================= progress ================= */
 const PKEY='lob-save-1';
-const DEF={v:1,unl:START.slice(),xp:{},streak:0,best:0,wins:0,games:0,pick:'usa',day:'',dscore:0,dstreak:0,tour:null,tours:0,ch:{},ach:{},snd:true,mus:true,vo:false,vib:true,cam:'close',ui:'cosmic',arc:{w:{},p:{}},arcDay:null,rss:false,gfx:'auto'};
+const DEF={v:1,unl:START.slice(),xp:{},streak:0,best:0,wins:0,games:0,pick:'usa',day:'',dscore:0,dstreak:0,tour:null,tours:0,ch:{},ach:{},snd:true,mus:true,vo:false,vib:true,cam:'close',ui:'cosmic',arc:{w:{},p:{}},arcDay:null,rss:false,gfx:'auto',gname:''};
 function loadP(){let d=null;try{d=JSON.parse(localStorage.getItem(PKEY))}catch(e){}const p=JSON.parse(JSON.stringify(DEF));if(d&&d.v===1&&typeof d==='object')Object.keys(d).forEach(k=>{if(k in DEF||k==='dlast')p[k]=d[k]});
  if(!Array.isArray(p.unl))p.unl=START.slice();p.unl=p.unl.filter(x=>ALL.includes(x));START.forEach(x=>{if(!p.unl.includes(x))p.unl.push(x)});
  ['xp','ch','ach'].forEach(k=>{if(!p[k]||typeof p[k]!=='object')p[k]={}});if(!p.arc||typeof p.arc!=='object')p.arc={};['w','p'].forEach(k=>{if(!p.arc[k]||typeof p.arc[k]!=='object')p.arc[k]={}});
@@ -5157,16 +5158,26 @@ regGame((()=>{
 const EMO=['👍','😂','😮','👏','GG'];
 const CODEC='ABCDEFGHJKMNPQRSTUVWXYZ';
 let NETP=null,NET=null;
-function sbBase(){return new Promise((res,rej)=>{if(window.lobSbRoom)return res(window.lobSbRoom());const s=document.createElement('script');s.src='sbroom.js';s.async=true;s.onload=()=>window.lobSbRoom?res(window.lobSbRoom()):rej(new Error('no room'));s.onerror=()=>rej(new Error('load'));document.head.appendChild(s)})}
+function sbBase(){return new Promise((res,rej)=>{if(window.lobSbRoom)return res(window.lobSbRoom());const s=document.createElement('script');s.src='sbroom.js?v=20261219b';s.async=true;s.onload=()=>window.lobSbRoom?res(window.lobSbRoom()):rej(new Error('no room'));s.onerror=()=>rej(new Error('load'));document.head.appendChild(s)})}
 function getRoom(){if(NETP)return NETP;const c=window.claude;if(!c||typeof c.use!=='function'){NETP=Promise.race([sbBase(),new Promise(r=>setTimeout(()=>r(null),25000))]).catch(()=>null).then(r=>{if(!r)NETP=null;return r});return NETP}
  NETP=Promise.race([Promise.resolve().then(()=>c.use('room')),new Promise(r=>setTimeout(()=>r(null),30000))]).catch(()=>null).then(r=>{if(!r)NETP=null;return r});return NETP}
 const okLead=x=>typeof x==='string'&&ALL.includes(x);
 const num=(v,a,b)=>typeof v==='number'&&isFinite(v)&&v>=a&&v<=b;
-function netMenu(){ov(`${back()}<div class="mhd">${bi('share','hbad')}<h2>Online room</h2></div><p class="help">Play a friend on another device. One of you makes a room, the other joins with its 4-letter code. Both of you need this game open. The host picks any of the 9 games.</p>
+const gClean=v=>String(v||'').replace(/[^A-Za-z0-9 _.-]/g,'').replace(/\s+/g,' ').trim().slice(0,14);
+const GSUG=['Summit Star','Treaty Tiger','Ballot Boss','Globe Ninja','Veto Victor','Peace Panda','Mango Mayor','Turbo Rhino','Snack Senator','Captain Lob'];
+function guestPick(after){const sug=GSUG[Math.floor(Math.random()*GSUG.length)]+' '+(10+Math.floor(Math.random()*90));
+ ov(`${back()}<div class="mhd"><h2>Pick a guest name</h2></div><p class="help">Your friend sees this name in online rooms. No account needed.</p>
+ <div class="jrow" style="justify-content:center;margin:14px 0"><input id="gn" maxlength="14" autocomplete="off" spellcheck="false" placeholder="${esc(sug)}" value="${esc(P.gname||'')}" aria-label="Guest name" style="width:min(260px,70vw);text-transform:none"></div>
+ <p class="help" id="gmsg"></p><div class="btns"><button type="button" class="ghost" id="gr">Surprise me</button><button type="button" class="go xl" id="gs">Save name</button></div>`,{w:'mid',bg:'game-earth-alliance-bg'});bindBack(mpMenu);
+ const i=$('gn');$('gr').onclick=()=>{i.value=GSUG[Math.floor(Math.random()*GSUG.length)]+' '+(10+Math.floor(Math.random()*90));sfx.click()};
+ const save=()=>{const v=gClean(i.value||i.placeholder);if(v.length<2){$('gmsg').textContent='Use at least 2 letters or numbers.';return}P.gname=v;saveP();sfx.click();after()};
+ $('gs').onclick=save;i.onkeydown=e=>{if(e.key==='Enter')save()};setTimeout(()=>{try{i.focus()}catch(e){}},50)}
+function netMenu(){if(!gClean(P.gname))return guestPick(netMenu);ov(`${back()}<div class="mhd">${bi('share','hbad')}<h2>Online room</h2></div><p class="help">Play a friend on another device. One of you makes a room, the other joins with its 4-letter code. Both of you need this game open. The host picks any of the 9 games.</p>
+ <p class="help">Playing as <b>${esc(P.gname)}</b> · <button type="button" class="ghost" id="ngn" style="padding:4px 12px;min-height:0">Change</button></p>
  <div class="modes nmodes"><button type="button" class="mode go" id="nh"><span class="ic">${bi('play')||'🏠'}</span><span><b>Make a room</b><span>Get a code to share with your friend</span></span></button>
  <div class="mode joinb"><span class="ic">${artTag('ui-emote-05')||'🔑'}</span><span><b>Join a room</b><span>Type your friend’s code</span><span class="jrow"><input id="nc" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" aria-label="Room code"><button type="button" class="go" id="nj">Join</button></span></span></div></div>
  <div class="nglist" aria-hidden="true">${['lob'].concat(GORDER).map(k=>gTile(k,'ngp')).join('')}</div>
- <p class="help" id="nmsg"></p>`,{w:'mid',bg:'game-earth-alliance-bg'});bindBack(mpMenu);
+ <p class="help" id="nmsg"></p>`,{w:'mid',bg:'game-earth-alliance-bg'});bindBack(mpMenu);$('ngn').onclick=()=>{sfx.click();guestPick(netMenu)};
  const inp=$('nc');inp.oninput=()=>{inp.value=inp.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,4)};
  $('nh').onclick=()=>pickLeader('Online: pick your leader','',pid=>netOpen(Array.from({length:4},()=>CODEC[Math.floor(Math.random()*CODEC.length)]).join(''),'host',pid),netMenu);
  $('nj').onclick=()=>{const c=inp.value;if(!/^[A-Z]{4}$/.test(c)){$('nmsg').textContent='Room codes have 4 letters.';return}pickLeader('Online: pick your leader','',pid=>netOpen(c,'guest',pid),netMenu)}}
@@ -5174,7 +5185,7 @@ function lobby(msg,extra){if(!NET)return;const L=LEADERS[NET.lead],rv=NET.rv&&ok
  const gk=NET.host?(NET.game||'lob'):NET.rv&&netGameName(NET.rv.game)?NET.rv.game:'lob';
  const big=!!extra&&extra.includes('id="ngm"');
  ov(`<div class="lob2${big?' two':''}"><div class="lobl"><div class="mhd">${bi('share','hbad')}<h2>Online room</h2></div><div class="code"><span>Room code</span><b>${esc(NET.code)}</b></div>
- <div class="duo lduo"><div class="dw"><img src="${portrait(NET.lead,'happy')}" alt="" style="--c:${L.col}">${rv?artTag('ui-emote-05','demo'):''}<div>You · ${esc(L.name)}</div></div><div class="x">VS</div><div class="dw">${rv?`<img src="${portrait(NET.rv.lead,'smug')}" alt="" style="--c:${rv.col}">${artTag('ui-emote-04','demo')}<div>${esc(rv.name)}</div>`:`<div class="wait">${artTag('ui-emote-08','wimg')||'?'}</div><div>Waiting…</div>`}</div></div>
+ <div class="duo lduo"><div class="dw"><img src="${portrait(NET.lead,'happy')}" alt="" style="--c:${L.col}">${rv?artTag('ui-emote-05','demo'):''}<div>${esc(gClean(P.gname)||'You')} · ${esc(L.name)}</div></div><div class="x">VS</div><div class="dw">${rv?`<img src="${portrait(NET.rv.lead,'smug')}" alt="" style="--c:${rv.col}">${artTag('ui-emote-04','demo')}<div>${gClean(NET.rv.nm)?esc(gClean(NET.rv.nm))+' · ':''}${esc(rv.name)}</div>`:`<div class="wait">${artTag('ui-emote-08','wimg')||'?'}</div><div>Waiting…</div>`}</div></div>
  <p class="help" aria-live="polite">${esc(msg)}</p></div>${extra?`<div class="lobr">${extra}</div>`:''}</div><div class="btns"><button type="button" class="ghost" id="nl">${bi('close')}<span>Leave the room</span></button></div>`,{w:big?'wide':'mid',bg:gBg(gk)});
  $('nl').onclick=netLeave;if($('ns'))$('ns').onclick=netStart;if($('ngm'))$('ngm').onclick=e=>{const b=e.target.closest('button[data-g]');if(!b)return;NET.game=b.dataset.g;netPush({game:NET.game});sfx.click();netLobby()};if($('arn'))$('arn').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;NET.arena=b.dataset.a;sfx.click();netLobby()}}
 function netLobby(){if(!NET||S&&S.mode==='net'&&phase!=='over'||A&&A.ctx&&A.ctx.net&&!A.over)return;if(A)arcStop();
@@ -5190,7 +5201,7 @@ async function netOpen(code,role,pid){P.pick=pid;saveP();
  let r=null;try{if(base)r=typeof base.join==='function'?await base.join('lob-'+code.toLowerCase()):base}catch(e){r=null}
  if(gone){try{r&&r.leave&&r.leave()}catch(e){}return}
  if(!r||typeof r.presence!=='function'){ov(`<h2>Online room</h2><p class="help">Online play could not connect. Check your internet connection and try again. You can still play pass and play on one device.</p><div class="btns"><button type="button" class="go xl" id="nb">Back</button></div>`);$('nb').onclick=mpMenu;return}
- NET={r,code,host:role==='host',lead:pid,me:{app:'lob1',role,lead:pid,start:null,shot:null,sync:null,aim:null,emo:null,again:null},rv:null,rvId:null,myId:null,arena:'random',seen:{},emoN:0,lastAim:0};
+ NET={r,code,host:role==='host',lead:pid,me:{app:'lob1',role,lead:pid,nm:gClean(P.gname),start:null,shot:null,sync:null,aim:null,emo:null,again:null},rv:null,rvId:null,myId:null,arena:'random',seen:{},emoN:0,lastAim:0};
  netPush();try{r.onPeers(netPeers)}catch(e){}netLobby()}
 function netPush(patch){if(!NET)return;Object.assign(NET.me,patch||{});try{NET.r.presence(Object.assign({},NET.me))}catch(e){}}
 const netSend=p=>netPush(p);
